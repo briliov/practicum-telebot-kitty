@@ -1,4 +1,5 @@
 import requests
+import logging
 from random import choice
 
 from utils.errors import PetInitError
@@ -23,8 +24,8 @@ class Pet:
             data = response.json()
             return data[0]['url']
         except Exception as error:
-            print(f'Error while getting {self.name} image: \n{error}')
-            print('Trying to get another pet...')
+            logging.error(f'Error while getting {self.name} image: \n{error}')
+            logging.info('Trying to get another pet...')
             self.PETS.remove(self)
             if not self.PETS:
                 raise PetInitError(self.name, 

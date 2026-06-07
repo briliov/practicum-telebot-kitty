@@ -3,7 +3,10 @@ from telebot import TeleBot, types
 from utils.helpers import Pet, Pets
 from utils.errors import PetInitError
 from utils.constants import TOKEN
+from utils.logger import Logger
 
+Logger().setup()
+logger = logging.getLogger(__name__)
 
 bot = TeleBot(TOKEN) # type: ignore
 
@@ -48,4 +51,5 @@ def main():
     bot.polling(interval=10)
     
 if __name__ == '__main__':
-    main()  
+    logging.info('Program has started!')
+    main()
