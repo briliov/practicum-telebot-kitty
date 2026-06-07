@@ -14,20 +14,21 @@ bot = TeleBot(TOKEN)
 
 @bot.message_handler(commands=['newcat'])
 def new_cat(message):
-    """Отправляет новую картинку котика при команде /newcat."""
+    """Sends a new cat photo when the /newcat command is received."""
     chat = message.chat
     bot.send_photo(chat.id, photo=Pets.CAT.image_url)
 
 
 @bot.message_handler(commands=['start'])
 def wake_up(message):
-    """Приветствие при команде /start."""
-    text = (f'Приветствую тебя, {message.from_user.first_name}! Я котик-бот.')
-    
+    """Sends a greeting message and a custom keyboard when the /start command
+    is received."""
+    text = (f'Hello, {message.from_user.first_name}! I am a cat bot.')
+
     keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
     keyboard.row(
-        types.KeyboardButton('Который час?'),
-        types.KeyboardButton('Определи мой ip')
+        types.KeyboardButton('What time is it?'),
+        types.KeyboardButton('Determine my ip')
     )
     keyboard.row(
         types.KeyboardButton('/random_digit'),
@@ -46,8 +47,9 @@ def wake_up(message):
     func=lambda message: 'прив' in message.text.lower()
     )
 def say_hi(message):
-    """Приветствие при слове "прив" в сообщении."""
-    bot.send_message(message.chat.id, 'Приветствую тебя, котик! Мяу!')
+    """Sends a greeting message when the word "прив" is found in a message."""
+    bot.send_message(message.chat.id, 'Hello, cat! Meow!')
+
 
 def main():
     """Starts the bot and keeps it running."""
