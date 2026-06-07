@@ -8,4 +8,5 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-TOKEN = os.getenv('TOKEN')
+TOKEN: str = os.environ['TOKEN']
+YANDEX_TOKEN: str = os.environ['YANDEX_TOKEN']
