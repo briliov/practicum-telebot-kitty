@@ -1,9 +1,11 @@
+"""This module contains helper classes and functions for the application,
+such as the Pet class and related utilities."""
+
 import requests
 import logging
 from random import choice
 
 from utils.errors import PetInitError
-
 
 
 class Pet:
@@ -13,7 +15,7 @@ class Pet:
     def __init__(self, name: str, api_url: str) -> None:
         """Initialize a Pet instance."""
         self.__api_url = api_url
-        self.name = name 
+        self.name = name
         self.PETS.append(self)
 
     @property
@@ -28,8 +30,8 @@ class Pet:
             logging.info('Trying to get another pet...')
             self.PETS.remove(self)
             if not self.PETS:
-                raise PetInitError(self.name, 
-                                   self.__api_url, 
+                raise PetInitError(self.name,
+                                   self.__api_url,
                                    'No more pets available.')
             new_pet = choice(self.PETS)
             self.name = new_pet.name

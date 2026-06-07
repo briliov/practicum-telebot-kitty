@@ -1,14 +1,15 @@
+import logging
+
 from telebot import TeleBot, types
 
-from utils.helpers import Pet, Pets
-from utils.errors import PetInitError
+from utils.helpers import Pets
 from utils.constants import TOKEN
 from utils.logger import Logger
 
 Logger().setup()
 logger = logging.getLogger(__name__)
 
-bot = TeleBot(TOKEN) # type: ignore
+bot = TeleBot(TOKEN)
 
 
 @bot.message_handler(commands=['newcat'])
@@ -16,6 +17,7 @@ def new_cat(message):
     """Отправляет новую картинку котика при команде /newcat."""
     chat = message.chat
     bot.send_photo(chat.id, photo=Pets.CAT.image_url)
+
 
 @bot.message_handler(commands=['start'])
 def wake_up(message):
@@ -28,7 +30,7 @@ def wake_up(message):
         types.KeyboardButton('Определи мой ip')
     )
     keyboard.row(
-        types.KeyboardButton('/random_digit'), 
+        types.KeyboardButton('/random_digit'),
     )
 
     bot.send_message(
@@ -40,7 +42,7 @@ def wake_up(message):
 
 
 @bot.message_handler(
-    content_types=['text'], 
+    content_types=['text'],
     func=lambda message: 'прив' in message.text.lower()
     )
 def say_hi(message):
@@ -48,8 +50,10 @@ def say_hi(message):
     bot.send_message(message.chat.id, 'Приветствую тебя, котик! Мяу!')
 
 def main():
+    """Starts the bot and keeps it running."""
     bot.polling(interval=10)
-    
+
+
 if __name__ == '__main__':
     logging.info('Program has started!')
     main()
