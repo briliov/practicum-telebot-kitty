@@ -37,7 +37,8 @@ class Pet:
             self.name = new_pet.name
             self.__api_url = new_pet.__api_url
             return new_pet.image_url
-        
+
+
 class Pets:
     """All pets."""
     CAT = Pet('cat', 'https://api.thecatapi.com/v1/images/search')
