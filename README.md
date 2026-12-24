@@ -1,6 +1,10 @@
 # Kitty
 
 <!-- TECH_STACK:START layout="inline" -->
+<p>
+  <a href="https://github.com/briliov?tab=repositories&topic=python"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/python.svg" alt="PYTHON" vspace="4" hspace="3"></a>
+  <a href="https://github.com/briliov?tab=repositories&topic=telegram"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/telegram.svg" alt="TELEGRAM" vspace="4" hspace="3"></a>
+</p>
 <!-- TECH_STACK:END -->
 
 `Kitty` is a free, open-source, extensible bot for Telegram chats, built on top of `pyTelegramBotAPI`. This bot is generally self-hosted either on a dedicated server (like a RaspberryPi) or general cloud hosting like AWS etc. You can think of this bot as privacy focused, as you are in total control of the code, so you can be sure that your information is secure.
